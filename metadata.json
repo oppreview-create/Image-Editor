@@ -1,0 +1,5 @@
+{
+  "name": "Key Frame Generator",
+  "description": "Generates a sequence of key frames for a storyboard from a script using Gemini.",
+  "requestFramePermissions": []
+}

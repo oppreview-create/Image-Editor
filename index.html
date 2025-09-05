@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор ключевых кадров</title>
+    <link rel="stylesheet" href="index.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://esm.sh/@google/genai@0.14.0"
+        }
+      }
+    </script>
+    <script type="module" src="index.tsx"></script>
+</head>
+<body>
+    <div id="app-container">
+        <aside id="controls">
+            <h1>Генератор ключевых кадров</h1>
+            <form id="generator-form">
+                <div class="form-group">
+                    <label for="script">Сценарий или описание видео</label>
+                    <textarea id="script" name="script" rows="8" required>Короткометражный фильм о роботе, который находит таинственный светящийся цветок в постапокалиптической пустоши. Робот маленький, ржавый, с одним большим любопытным глазом. Цветок пульсирует мягким синим светом.</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="style">Стиль</label>
+                    <input type="text" id="style" name="style" value="Стиль анимации Pixar/Disney, кинематографичный, детализированный, эмоциональный" required>
+                </div>
+                <div class="form-group">
+                    <label for="brand-constraints">Ограничения бренда (необязательно)</label>
+                    <textarea id="brand-constraints" name="brand-constraints" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="negative-prompts">Негативные промпты (необязательно)</label>
+                    <textarea id="negative-prompts" name="negative-prompts" rows="3">размытый, низкое качество, текст, водяные знаки</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="shots-count">Количество кадров</label>
+                    <input type="number" id="shots-count" name="shots-count" value="10" min="1" max="20" required>
+                </div>
+                <div class="form-group">
+                    <label for="aspect-ratio">Соотношение сторон</label>
+                    <select id="aspect-ratio" name="aspect-ratio">
+                        <option value="9:16" selected>9:16 (Портрет)</option>
+                        <option value="16:9">16:9 (Пейзаж)</option>
+                        <option value="4:3">4:3 (Классика)</option>
+                        <option value="3:4">3:4 (Портрет)</option>
+                        <option value="1:1">1:1 (Квадрат)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reference-image">Референтное изображение (необязательно)</label>
+                    <input type="file" id="reference-image" name="reference-image" accept="image/*">
+                    <div id="image-preview-container" class="hidden">
+                        <img id="image-preview" src="#" alt="Предпросмотр изображения"/>
+                        <button type="button" id="remove-image-btn" title="Удалить изображение">&times;</button>
+                    </div>
+                </div>
+
+                <button type="submit" id="generate-btn">Сгенерировать</button>
+            </form>
+        </aside>
+        <main id="results">
+            <div id="loader" class="hidden">
+                <div class="spinner"></div>
+                <p id="loader-message">Инициализация...</p>
+            </div>
+            <div id="results-placeholder">
+                <p>Сгенерированные кадры появятся здесь.</p>
+            </div>
+            <div id="results-grid"></div>
+        </main>
+    </div>
+    <div id="lightbox" class="hidden">
+      <span id="lightbox-close" title="Закрыть">&times;</span>
+      <img id="lightbox-image" src="" alt="Полноразмерный кадр">
+    </div>
+</body>
+</html>
